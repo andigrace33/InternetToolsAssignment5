@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Image Search Demo</title>
+</head>
+<body style="font-family: Arial; padding: 30px;">
+
+    <h2>Search for an Image</h2>
+
+    <input id="inputBox" placeholder="Type something like 'tom'"
+           style="width: 300px; padding: 8px;">
+           
+    <button onclick="searchImage()" style="padding: 8px;">Show Image</button>
+
+    <br><br>
+
+    <img id="imgBox" width="300" style="border: 1px solid #ccc;">
+
+    <h2>Upload an Image</h2>
+
+  <form action="/api/upload" method="post" enctype="multipart/form-data">
+  <input id ="uploadBox" type ="text" name="filename" placeholder="Name your image, choose file, then click Upload"
+        style="width: 300px; padding: 8px;">
+  <input type="file" name="file" />
+  <button type="submit" onclick="uploadImage()" style="padding: 8px;">Upload</button>
+  </form>
+
+    <script>
+
+        async function searchImage() {
+            let text = document.getElementById("inputBox").value;
+
+            const res = await fetch(`/api/getImage?name=${encodeURIComponent(text)}`); //sending a request
+            const data = await res.json(); //getting a response
+
+            document.getElementById("imgBox").src = data.url;   
+        }
+
+        //upload image function
+        async function uploadImage() {
+
+        //let uploadName = document.getElementById("uploadBox").value;
+
+        alert('File is uploaded');
+  
+        }
+
+    </script>
+
+</body>
+</html>
+
+
+
